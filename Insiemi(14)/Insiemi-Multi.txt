@@ -1,0 +1,49 @@
+INSIEMI
+Gli insiemi sono collezioni di elementi distinti e non ordinati.
+Ogni elemento appartenente all'insieme compare SOLO UNA VOLTA.
+
+Come li rappresentiamo?
+Con oggetti chiave : elemento
+Object { rosso : true , verde : true } // insiemi di singoli elementi, se ci sono si mette true
+
+type StringSet = {[element : string] : boolean} //insieme di cose (stringhe)
+type NumberSet = {[element : number] : boolean} //insieme di numeri 
+
+Per inserire un elemento ad un insieme A si scive:
+A['nuovo elemento'] = true
+per rimuoverlo si mette a false o ancora meglio si usa la keyword: delete
+
+Si possono implementare anche operazioni come funzioni
+
+![alt text](image.png)
+
+![alt text](image-1.png)
+
+MULTI INSIEMI
+
+Insiemi con molteplicità
+
+Object: { rosso : 2 , verde : 1 } (chiavi -> elementi , valori -> molteplicità)
+
+type StringMultiSet = {[ element : string ] : number}
+type NumerMultiSet = {[element : number ] : number}
+
+In un multi-insieme se la quantità di un elemento arriva a 0 bisogna eliminarlo con delete, altrimenti risulterà ancora appartenente all'insime.
+Stessa cosa per gli insiemi quando li mettiamo a false, vanno comunque eliminati.
+
+
+
+Operazioni fra Multi Insiemi :
+Notiamo che l'operazione di unione può essere espressa come massimo o come somma delle molteplicità, analogamente per l'intersezione può essere il minimo. La differenza come il massimo tra 0 e le molteplicità 
+
+![alt text](image-2.png)
+
+![alt text](image-3.png)
+
+Vi sono però delle limitazioni per gli insiemi in javascript:
+- Le chiavi sono sempre stringhe:
+-Con NumberSet le chiavi numeriche sono convertite in stringhe : 1->"1"
+-Nel for in le chiavi tornano stringhe
+- Non si posso avere insiemi di insiemi, gli elementi possono essere solo stringhe o numeri
+
+ 
