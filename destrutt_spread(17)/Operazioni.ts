@@ -1,21 +1,27 @@
 import promptSync from 'prompt-sync';
 const prompt = promptSync();
 
-function math(operatore: string, ...numeri: number[]): number {
-  switch (operatore) {
-    case '+':
-      return (numeri.reduce((a: number, b: number) => a + b))
+function ops (operator : string , ...numbers : number[]) : number|undefined{
 
-    case '-':
-      return (numeri.reduce((a: number, b: number) => a - b))
-
-    case '*':
-      return (numeri.reduce((a: number, b: number) => a * b))
-
-    case '/':
-      return (numeri.reduce((a: number, b: number) => a / b))
-
-    default: return -1
-  }
+    switch (operator) {
+        case '+' :
+            return  numbers.reduce((acc: number, curr: number)=> acc + curr)
+        
+        case '-' :
+            return numbers.reduce((acc: number, curr: number)=> acc - curr)
+        
+        case '*' :  
+             return numbers.reduce((acc: number, curr: number)=> acc * curr)
+             
+        case '/' : 
+             return numbers.reduce((acc: number, curr: number)=> acc / curr)
+        
+        case '^' :
+             return numbers.reduce((acc: number, curr: number)=> acc ** curr)
+    }
+    
 }
-console.log(math(String(prompt("inserisci l'operatore: ")), 4, 3, 2))
+
+let numeri : number[] = [2,8]
+
+console.log (ops('+',...numeri ))

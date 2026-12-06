@@ -1,10 +1,13 @@
 import promptSync from 'prompt-sync';
 const prompt = promptSync();
 
-function deframmenta(a: number[]): number[] {
-    return a.filter((elemento, i, arr) => arr[i - 1] == elemento || elemento == arr[i + 1])
-    //filter mi verifica la condizione che desidero sull'array e mi ritorna un nuovo array
-    //in questo caso controlla che un elemento sia uguale al suo precedente o al suo successivo
-    //uso i come indice e arr per definire l'elemento precedente e il successivo
+function deframmenta (a:number[]): number[]{
+    return a.filter((num,i)=>{
+        if (i==0) //il primo va controllato SOLO con quello di destra 
+            return a[i] == a[i+1]
+        else
+        return a[i] == a[i+1] || a[i-1] == a[i]
+    })
 }
-console.log(deframmenta([2, 2, 2, 1, 1, 3, 4, 4]))
+
+console.log(deframmenta([2,3,3,3,4,4,5,6,6]))

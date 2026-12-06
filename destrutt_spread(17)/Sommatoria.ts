@@ -1,7 +1,12 @@
 import promptSync from 'prompt-sync';
 const prompt = promptSync();
 
-function somma (...numeri:number[]){
-    return(numeri.reduce((a:number, b:number)=>a+b))
+
+function somma (...numeri : number[]):number{
+    let somma : number = 0
+
+    somma = numeri.reduce ((acc : number, curr : number) => acc + curr)
+
+    return somma
 }
-console.log(somma(2,4,3,2,4))
+console.log(somma(3,5,1,6))
